@@ -1,0 +1,26 @@
+{
+  "name": "be4.2_hw1",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sudheebhaskar/BE4.2_HW1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sudheebhaskar/BE4.2_HW1/issues"
+  },
+  "homepage": "https://github.com/sudheebhaskar/BE4.2_HW1#readme",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.9.3"
+  }
+}

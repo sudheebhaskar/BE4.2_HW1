@@ -11,7 +11,7 @@ app.use(express.json())
 initializeDatabase();
 
 const newRestaurant = {
-  name: "Cha Cha",
+  name: "Chow Chow",
   cuisine: ["Spanish"],
   location: "123 Main Street, Anytown",
   rating: 4.0,
@@ -68,7 +68,7 @@ async function createRestaurant(newRestaurant){
   }
 }
 
-//createRestaurant(newRestaurant);
+createRestaurant(newRestaurant);
 
 //get all restaurants data
 async function readAllRestaurants(){
@@ -124,7 +124,7 @@ async function readReservationRestaurant(){
   }
 }
 
-//readReservationRestaurant()
+readReservationRestaurant()
 
 //restaurant which offers delivery
 async function restaurantsWithDelivery(){
@@ -136,7 +136,7 @@ async function restaurantsWithDelivery(){
   }
 }
 
-//restaurantsWithDelivery()
+restaurantsWithDelivery()
 
 //restaurant with particular phone number
 async function restaurantPhoneNumber(phoneNumber){
@@ -149,7 +149,7 @@ async function restaurantPhoneNumber(phoneNumber){
   }
 }
 
-//restaurantPhoneNumber("+1288997392")
+restaurantPhoneNumber("+1288997392")
 
 app.get("/restaurants/directory/:phoneNumber", async (req, res) => {
   try{
@@ -174,7 +174,7 @@ async function italianCuisineRestaurants(){
   }
 }
 
-//italianCuisineRestaurants()
+italianCuisineRestaurants()
 
 async function cuisineRestaurants(cuisineName){
   try{
@@ -223,29 +223,46 @@ app.get("/restaurants/location/:restaurantLocation", async (req, res) => {
   }
 });
 
+app.post("/restaurants", async (req, res) => {
+  try {
+    const restaurant = new Restaurant(req.body);
+    const savedRestaurant = await restaurant.save();
+
+    res.status(201).json({
+      message: "Restaurant added successfully",
+      restaurant: savedRestaurant
+    });
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      error: "Failed to add restaurant"
+    });
+  }
+});
 
 
-// async function locationRestaurants(locationName){
-//   try{
-//     const restaurantsLocation = await Restaurant.find({location: locationName})
-//     return restaurantsLocation
-//   } catch(error){
-//     console.log(error)
-//   }
-// }
+async function locationRestaurants(locationName){
+  try{
+    const restaurantsLocation = await Restaurant.find({location: locationName})
+    return restaurantsLocation
+  } catch(error){
+    console.log(error)
+  }
+}
 
-// app.get("/restaurants/location/:restaurantLocation", async (req, res) => {
-//   try{
-//     const restaurants = await locationRestaurants(req.params.restaurantLocation)
-//     if(restaurants.length != 0){
-//       res.json(restaurants)
-//     } else{
-//         res.status(404).json({error: "No Restaurant found"})
-//     }
-//   } catch(error){
-//     res.status(500).json({error: "Failed to fetch restaurants"})
-//   }
-// })
+app.get("/restaurants/location/:restaurantLocation", async (req, res) => {
+  try{
+    const restaurants = await locationRestaurants(req.params.restaurantLocation)
+    if(restaurants.length != 0){
+      res.json(restaurants)
+    } else{
+        res.status(404).json({error: "No Restaurant found"})
+    }
+  } catch(error){
+    res.status(500).json({error: "Failed to fetch restaurants"})
+  }
+})
 
 // find by id 
 async function updateRestaurant(restaurantID, dataToUpdate){
@@ -257,7 +274,7 @@ async function updateRestaurant(restaurantID, dataToUpdate){
   }
 }
 
-//updateRestaurant('66d96cab0245a3eb2540857b', {rating: 4.1})
+updateRestaurant('66d96cab0245a3eb2540857b', {rating: 4.1})
 
 
 // update restaurant name 
@@ -270,7 +287,7 @@ async function updateRestaurantName(restaurantID, dataToUpdate){
   }
 }
 
-//updateRestaurantName("66d96c23a94be68efcb2dada", {name: "Som Sarovar"})
+updateRestaurantName("66d96c23a94be68efcb2dada", {name: "Som Sarovar"})
 
 
 //find restaurant by phone number and update its
@@ -283,7 +300,7 @@ async function restaurantWithDeliveryOption(phoneNumber, dataToUpdate){
   }
 }
 
-//restaurantWithDeliveryOption("+1288997392", {isDeliveryAvailable: true})
+restaurantWithDeliveryOption("+1288997392", {isDeliveryAvailable: true})
 
 const PORT = 3000
 app.listen(PORT, () => {
